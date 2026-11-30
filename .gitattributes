@@ -1,5 +1,5 @@
-# Auto detect text files and perform LF normalization
 * text=auto
 
-# Force GitHub to recognize Logos files as Objective-C
+# GitHub has no Logos highlighting; show Logos sources as Objective-C
 *.x linguist-language=Objective-C
+*.xm linguist-language=Objective-C++

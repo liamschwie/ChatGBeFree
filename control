@@ -1,9 +1,13 @@
-Package: com.liam.chatgbefree
+Package: com.liamschwie.chatgbefree
 Name: ChatGBeFree
-Version: 2.4.0
+Version: 2.4.1
 Architecture: iphoneos-arm
-Description: Restore ChatGPT on legacy iOS with UIKit-enforced single-screen realtime voice, persistent current models, reliable text copying, and native generated-image loading.
-Maintainer: Liam
-Author: Liam
+Description: Restores the ChatGPT app on legacy iOS: sunset bypass, realtime voice, model picker, copying and generated images.
+Maintainer: liamschwie
+Author: liamschwie
 Section: Tweaks
-Depends: mobilesubstrate
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 14.0)
+Conflicts: com.liam.chatgbefree
+Replaces: com.liam.chatgbefree
+Icon: https://raw.githubusercontent.com/liamschwie/ChatGBeFree/main/icon.png
+Homepage: https://github.com/liamschwie/ChatGBeFree

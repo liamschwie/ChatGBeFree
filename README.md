@@ -1,6 +1,17 @@
-# ChatGBeFree
+<p align="center">
+  <img src="icon.png" width="128" alt="ChatGBeFree icon">
+</p>
 
-ChatGBeFree is a jailbreak tweak that restores current ChatGPT functionality in the legacy iOS app without requiring a patched IPA. Version 2.4.0 includes the production-refactored realtime voice, model picker, model persistence, Markdown copying, and generated-image compatibility bridges in one package.
+<h1 align="center">ChatGBeFree</h1>
+
+<p align="center">A jailbreak tweak that restores current ChatGPT functionality in the legacy iOS app without requiring a patched IPA.</p>
+
+<p align="center">
+  <a href="https://github.com/liamschwie/ChatGBeFree/releases"><img src="https://img.shields.io/github/v/release/liamschwie/ChatGBeFree?include_prereleases&label=release&color=7c3aed" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/iOS-14.0%2B-7c3aed" alt="iOS 14.0+">
+  <img src="https://img.shields.io/badge/jailbreak-rootful%20%7C%20rootless%20%7C%20roothide-7c3aed" alt="Rootful, rootless and RootHide">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-7c3aed" alt="GPLv3"></a>
+</p>
 
 ## Features
 
@@ -23,43 +34,46 @@ ChatGBeFree is a jailbreak tweak that restores current ChatGPT functionality in 
 
 The model picker does not unlock models or bypass account entitlements; it only exposes choices already returned for the signed-in account. The package does not contain ChatGPT, an IPA, OpenAI frameworks, credentials, or copyrighted app assets. Users must already have a compatible copy of the official app installed.
 
-## Compatibility
+## Compatible Versions
 
 The combined sunset bypass and voice bridge is confirmed with:
 
 - ChatGPT `1.2024.200`
 - iOS 16.1 and iOS 16.2
-- arm64, Substrate-compatible rootless or rootful jailbreaks
 
 The sunset bypass may work on other legacy app versions. Realtime voice additionally requires the app version to contain `LiveKitWebRTC.framework` and the compatible legacy voice request flow, so untested versions are not guaranteed.
 
 ## Installation
 
-1. Install the rootless or rootful `.deb` appropriate for the jailbreak.
-2. Fully close and reopen ChatGPT after installation.
-3. Open Voice in ChatGPT normally.
+### From a .deb (Releases)
 
-This package keeps the existing `com.liam.chatgbefree` identifier, so installing version 2.4.0 upgrades an earlier ChatGBeFree package in place. Do not install a separate LegacyVoiceBridge dylib or a patched r7 IPA at the same time.
+1. Download the package for your jailbreak from [Releases](https://github.com/liamschwie/ChatGBeFree/releases):
 
-## Building
+   | Jailbreak | Package ends in |
+   | --- | --- |
+   | Rootless (Dopamine, palera1n) | `_iphoneos-arm64.deb` |
+   | RootHide (Dopamine RootHide, Relaxin) | `_iphoneos-arm64e.deb` |
+   | Rootful (unc0ver, checkra1n, palera1n rootful) | `_iphoneos-arm.deb` |
 
-[Theos](https://theos.dev/docs/installation) is required.
+2. Install it with Sileo, Zebra, or Filza.
+3. Fully close and reopen ChatGPT, then open Voice normally.
 
-Rootless package (the default):
+Version 2.4.1 moves to the `com.liamschwie.chatgbefree` identifier and replaces an earlier `com.liam.chatgbefree` install automatically. Do not install a separate LegacyVoiceBridge dylib or a patched r7 IPA at the same time.
+
+### Building from source
+
+Requires [Theos](https://theos.dev/docs/installation). RootHide packages also need [RootHide Theos](https://github.com/roothide/theos).
 
 ```bash
-make clean package
+git clone https://github.com/liamschwie/ChatGBeFree.git
+cd ChatGBeFree
+make package FINALPACKAGE=1    # rootless package in packages/
+./scripts/build-release.sh     # rootful, rootless and RootHide packages in packages/
 ```
 
-Rootful package:
+The WebRTC Objective-C classes are resolved at runtime, so building does not require extracting or linking OpenAI's private framework.
 
-```bash
-make clean package THEOS_PACKAGE_SCHEME=
-```
-
-Packages are written to `packages/`. The WebRTC Objective-C classes are resolved at runtime, so building does not require extracting or linking OpenAI's private framework.
-
-## How it works
+## Technical Details
 
 ChatGBeFree reports the known-compatible app identity `1.2026.202` (`30140022279`) for the ChatGPT main bundle. It observes the app's authenticated legacy voice status/token flow and, when needed, creates the realtime connection directly with the WebRTC engine already shipped in the app.
 
@@ -79,6 +93,14 @@ If Voice reports a connection error, a model choice is missing, or a generated i
 
 Make sure only one copy of ChatGBeFree/LegacyVoiceBridge is installed and that ChatGPT is not a previously patched IPA containing the same dylib.
 
+## Requirements
+
+- Jailbroken iOS 14.0 or later (rootful, rootless, or RootHide)
+- A tweak injection platform such as ElleKit, Substitute, or Substrate
+- A compatible copy of the official ChatGPT app (tested with `1.2024.200`)
+
 ## License
 
-This project is available under the [GNU GPLv3](LICENSE).
+This project is made available under the [GNU GPLv3](LICENSE).
+
+<sub>Made by [liamschwie](https://github.com/liamschwie) · [More tweaks](https://github.com/search?q=user%3Aliamschwie+topic%3Ajailbreak-tweak&type=repositories)</sub>
