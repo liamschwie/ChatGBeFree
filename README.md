@@ -103,4 +103,4 @@ Make sure only one copy of ChatGBeFree/LegacyVoiceBridge is installed and that C
 
 This project is made available under the [GNU GPLv3](LICENSE).
 
-<sub>Made by [liamschwie](https://github.com/liamschwie) · [More tweaks](https://github.com/search?q=user%3Aliamschwie+topic%3Ajailbreak-tweak&type=repositories)</sub>
+<sub>Made by [liamschwie](https://github.com/liamschwie) · [More tweaks](https://github.com/liamschwie?tab=repositories&q=topic%3Ajailbreak-tweak)</sub>
